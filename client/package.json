@@ -1,0 +1,22 @@
+{
+  "name": "spotify-downloader-client",
+  "version": "1.0.0",
+  "description": "Client-side interface for Spotify track downloading",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "serve": "python3 -m http.server 8080",
+    "dev": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "spotify",
+    "downloader",
+    "mp3",
+    "music",
+    "client"
+  ],
+  "author": "Spotify Downloader",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

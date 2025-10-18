@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Track Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fab fa-spotify"></i>
+                <h1>Spotify Downloader</h1>
+            </div>
+            <p class="subtitle">Download your favorite Spotify tracks as MP3 files</p>
+        </header>
+
+        <main class="main-content">
+            <div class="config-section">
+                <h2><i class="fas fa-cog"></i> Configuration</h2>
+                <div class="config-form">
+                    <label for="serverUrl">Server URL:</label>
+                    <input type="url" id="serverUrl" placeholder="http://localhost:3045" value="http://localhost:3045">
+                    <small>Enter the URL of your Spotify download server</small>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h2><i class="fas fa-download"></i> Download Track</h2>
+                <div class="input-group">
+                    <div class="url-input-container">
+                        <input type="url" id="spotifyUrl" placeholder="https://open.spotify.com/track/..." autocomplete="off">
+                        <button id="downloadBtn" class="download-btn">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </button>
+                    </div>
+                    <div class="url-examples">
+                        <p>Supported formats:</p>
+                        <ul>
+                            <li><code>https://open.spotify.com/track/1VdLGQ8r0fA2QzjWbJf2G7</code></li>
+                            <li><code>spotify:track:1VdLGQ8r0fA2QzjWbJf2G7</code></li>
+                            <li>ISRC code: <code>USUM71703861</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-section" id="statusSection" style="display: none;">
+                <div class="status-card">
+                    <div class="status-header">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="statusTitle">Processing...</span>
+                    </div>
+                    <div class="status-content">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="statusMessage">Please wait while we process your request...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h2><i class="fas fa-history"></i> Download History</h2>
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <i class="fas fa-music"></i>
+                        <p>No downloads yet</p>
+                        <small>Your download history will appear here</small>
+                    </div>
+                </div>
+                <button id="clearHistoryBtn" class="clear-btn" style="display: none;">
+                    <i class="fas fa-trash"></i>
+                    Clear History
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Spotify Downloader. For educational purposes only.</p>
+            <p class="disclaimer">Please respect copyright laws and Spotify's Terms of Service.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
