@@ -1,4 +1,4 @@
-# Spotidown Proxy Server
+# Spotidown Proxy Server + Client
 
 A Bun-based proxy API server for downloading Spotify tracks using [spotidown.app](https://spotidown.app/). This project uses Puppeteer to automate form submission and fetch MP3 download links, and the [spotify-web-api-node](https://github.com/thelinmichael/spotify-web-api-node) for ISRC-based track lookup.
 
@@ -8,6 +8,10 @@ A Bun-based proxy API server for downloading Spotify tracks using [spotidown.app
 - **ISRC Lookup**: Search for Spotify tracks using ISRC codes and fetch their download links.
 - **Automated Session Management**: The server uses Puppeteer to keep an active session with Spotidown and refreshes it periodically.
 - **REST API**: Simple HTTP endpoints for integration.
+ - **Static Client**: Minimal web UI served at `/` to:
+   - Configure proxy base URL
+   - Open download link by Spotify track URL/ID or ISRC
+   - View basic track metadata via Spotify oEmbed
 
 ## API Endpoints
 
@@ -65,9 +69,25 @@ bun run index.ts
 
 Server will start at `http://localhost:3045`.
 
+Open `http://localhost:3045/` for the client UI.
+
+### Static Client Usage
+
+- Set the "Proxy base URL" if your API runs elsewhere. Defaults to the current origin.
+- Paste a Spotify track URL or ID and click "Open download link" to be redirected to the MP3.
+- Or enter an ISRC and open the download link.
+- Click "Show metadata" to preview title/artist/cover (from Spotify oEmbed).
+
 ## Environment
 
-No API keys required for Spotidown, but your server will use Bun, Puppeteer, and Spotify's public API credentials.
+No API keys required for Spotidown.
+
+For the `/isrc/:isrc` endpoint, create a `.env` file with Spotify API credentials:
+
+```
+CLIENT_ID=your_spotify_client_id
+CLIENT_SECRET=your_spotify_client_secret
+```
 
 ## Notes
 

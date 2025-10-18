@@ -180,6 +180,30 @@ async function getDownloadUrl(
 serve({
   port: PORT,
   routes: {
+    "/": async () => {
+      try {
+        const file = Bun.file("public/index.html");
+        return new Response(file, {
+          headers: { "content-type": "text/html; charset=utf-8" },
+        });
+      } catch {
+        return new Response("Not found", { status: 404 });
+      }
+    },
+    "/app.js": async () => {
+      try {
+        const file = Bun.file("public/app.js");
+        return new Response(file, {
+          headers: {
+            "content-type": "application/javascript; charset=utf-8",
+            "cache-control": "no-store",
+          },
+        });
+      } catch {
+        return new Response("Not found", { status: 404 });
+      }
+    },
+    "/favicon.ico": () => new Response(null, { status: 204 }),
     "/track/:id": async (req) => {
       const trackId = req.params.id;
       if (!trackId) {

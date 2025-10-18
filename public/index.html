@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spoti Client – Download Helper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <div class="max-w-3xl mx-auto p-6 space-y-8">
+      <header class="flex items-center justify-between">
+        <h1 class="text-2xl font-semibold">Spoti Client</h1>
+        <a
+          href="https://open.spotify.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="text-sm text-emerald-700 hover:underline"
+          >Open Spotify</a
+        >
+      </header>
+
+      <section class="bg-white shadow rounded-lg p-5 space-y-4">
+        <h2 class="text-lg font-medium">Settings</h2>
+        <div class="grid gap-3">
+          <label class="text-sm font-medium" for="baseUrl"
+            >Proxy base URL (Spotidown proxy)</label
+          >
+          <input
+            id="baseUrl"
+            type="url"
+            class="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            placeholder="http://localhost:3045"
+          />
+          <div class="text-xs text-gray-600">
+            Default is this page's origin. You can point to any compatible
+            server that exposes <code>/track/:id</code> and <code>/isrc/:isrc</code>.
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white shadow rounded-lg p-5 space-y-4">
+        <h2 class="text-lg font-medium">Download by Spotify URL</h2>
+        <div class="grid gap-3">
+          <input
+            id="trackUrl"
+            type="text"
+            class="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            placeholder="Paste a Spotify track URL or ID (e.g. https://open.spotify.com/track/xxxx)"
+          />
+          <div class="flex items-center gap-3">
+            <button
+              id="btnOpenDownload"
+              class="inline-flex items-center gap-2 rounded bg-emerald-600 px-3 py-2 text-white hover:bg-emerald-700 disabled:opacity-50"
+            >
+              Open download link
+            </button>
+            <button
+              id="btnShowMeta"
+              class="inline-flex items-center gap-2 rounded border border-gray-300 px-3 py-2 hover:bg-gray-50"
+            >
+              Show metadata
+            </button>
+          </div>
+          <div id="meta" class="hidden border border-gray-200 rounded p-3 text-sm"></div>
+        </div>
+      </section>
+
+      <section class="bg-white shadow rounded-lg p-5 space-y-4">
+        <h2 class="text-lg font-medium">Download by ISRC</h2>
+        <div class="grid gap-3">
+          <input
+            id="isrc"
+            type="text"
+            class="w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            placeholder="Enter ISRC (e.g. USUM71703861)"
+          />
+          <button
+            id="btnOpenIsrc"
+            class="inline-flex items-center gap-2 rounded bg-emerald-600 px-3 py-2 text-white hover:bg-emerald-700 disabled:opacity-50 w-fit"
+          >
+            Open download link
+          </button>
+        </div>
+      </section>
+
+      <section class="text-xs text-gray-600 space-y-2">
+        <p>
+          This client opens a download endpoint exposed by your configured proxy
+          base URL. No audio is processed in the browser.
+        </p>
+        <p>
+          For convenience, metadata is fetched from Spotify's public oEmbed API.
+        </p>
+      </section>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>
