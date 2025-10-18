@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotidown - Download Spotify Tracks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                <h1>Spotidown</h1>
+            </div>
+            <p class="subtitle">Download your favorite Spotify tracks</p>
+        </div>
+
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="track">Track URL/ID</button>
+                <button class="tab-button" data-tab="isrc">ISRC Code</button>
+            </div>
+
+            <div class="tab-content active" id="track-tab">
+                <form id="track-form" class="download-form">
+                    <div class="form-group">
+                        <label for="track-input">Spotify Track URL or ID</label>
+                        <input 
+                            type="text" 
+                            id="track-input" 
+                            name="track" 
+                            placeholder="e.g., https://open.spotify.com/track/1VdLGQ8r0fA2QzjWbJf2G7 or 1VdLGQ8r0fA2QzjWbJf2G7"
+                            required
+                        >
+                        <small class="help-text">Paste a Spotify track URL or just the track ID</small>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Track
+                    </button>
+                </form>
+            </div>
+
+            <div class="tab-content" id="isrc-tab">
+                <form id="isrc-form" class="download-form">
+                    <div class="form-group">
+                        <label for="isrc-input">ISRC Code</label>
+                        <input 
+                            type="text" 
+                            id="isrc-input" 
+                            name="isrc" 
+                            placeholder="e.g., USUM71703861"
+                            required
+                        >
+                        <small class="help-text">Enter the International Standard Recording Code</small>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Track
+                    </button>
+                </form>
+            </div>
+
+            <div id="status-message" class="status-message hidden"></div>
+        </div>
+
+        <div class="info-section">
+            <h2>How to use</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Get Track Info</h3>
+                        <p>Copy the Spotify track URL from your browser or app, or use the track ID or ISRC code</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Paste and Submit</h3>
+                        <p>Paste the URL, ID, or ISRC into the form above and click the download button</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Get Your Track</h3>
+                        <p>Your download will start automatically as an MP3 file</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2>Settings</h2>
+            <div class="form-group">
+                <label for="api-url">API Server URL</label>
+                <input 
+                    type="text" 
+                    id="api-url" 
+                    placeholder="http://localhost:3045"
+                    value="http://localhost:3045"
+                >
+                <small class="help-text">Set your Spotidown proxy server URL</small>
+            </div>
+            <button id="save-settings" class="btn-secondary">Save Settings</button>
+        </div>
+
+        <footer>
+            <p class="disclaimer">
+                <strong>Disclaimer:</strong> This tool is for educational purposes only. 
+                Downloading copyrighted material without permission may violate Spotify's Terms of Service and/or local laws. 
+                Use responsibly.
+            </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -179,6 +179,9 @@ async function getDownloadUrl(
 
 serve({
   port: PORT,
+  static: {
+    "/": "./public",
+  },
   routes: {
     "/track/:id": async (req) => {
       const trackId = req.params.id;
