@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Track Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fab fa-spotify"></i>
+                <h1>Spotify Downloader</h1>
+            </div>
+            <button class="settings-btn" onclick="toggleSettings()">
+                <i class="fas fa-cog"></i>
+            </button>
+        </header>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-content">
+                <h3><i class="fas fa-server"></i> Server Configuration</h3>
+                <div class="input-group">
+                    <label for="serverUrl">Backend Server URL:</label>
+                    <input type="url" id="serverUrl" placeholder="http://localhost:3045" value="http://localhost:3045">
+                    <button onclick="saveSettings()" class="save-btn">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+                <div class="settings-info">
+                    <p><i class="fas fa-info-circle"></i> Configure the URL of your Spotidown proxy server</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Download Section -->
+            <section class="download-section">
+                <div class="download-card">
+                    <h2><i class="fas fa-download"></i> Download Spotify Track</h2>
+                    <div class="input-group">
+                        <label for="spotifyUrl">Spotify URL or Track ID:</label>
+                        <input type="text" id="spotifyUrl" placeholder="https://open.spotify.com/track/... or track ID">
+                        <button onclick="downloadTrack()" class="download-btn" id="downloadBtn">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div class="input-help">
+                        <p><i class="fas fa-lightbulb"></i> Paste a Spotify track URL or just the track ID</p>
+                    </div>
+                </div>
+
+                <!-- ISRC Section -->
+                <div class="download-card">
+                    <h2><i class="fas fa-barcode"></i> Download by ISRC</h2>
+                    <div class="input-group">
+                        <label for="isrcCode">ISRC Code:</label>
+                        <input type="text" id="isrcCode" placeholder="USUM71703861">
+                        <button onclick="downloadByISRC()" class="download-btn" id="isrcBtn">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    <div class="input-help">
+                        <p><i class="fas fa-lightbulb"></i> Enter the ISRC code to find and download the track</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Status Section -->
+            <section class="status-section">
+                <div class="status-card" id="statusCard" style="display: none;">
+                    <div class="status-content">
+                        <div class="status-icon" id="statusIcon"></div>
+                        <div class="status-text" id="statusText"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section">
+                <div class="history-card">
+                    <div class="history-header">
+                        <h2><i class="fas fa-history"></i> Download History</h2>
+                        <button onclick="clearHistory()" class="clear-btn">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-history">
+                            <i class="fas fa-music"></i>
+                            <p>No downloads yet. Start by entering a Spotify URL above!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                <i class="fas fa-exclamation-triangle"></i>
+                For educational purposes only. Respect copyright laws and Spotify's Terms of Service.
+            </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
