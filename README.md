@@ -65,9 +65,44 @@ bun run index.ts
 
 Server will start at `http://localhost:3045`.
 
+### Client (Optional)
+
+A simple static client is included at `client/index.html` so users can set the server URL and build a download link for a Spotify track or ISRC.
+
+Steps:
+
+1. Start the server:
+   ```bash
+   bun run index.ts
+   ```
+2. Open the client:
+   - Easiest: open `client/index.html` directly in your browser, or
+   - Serve it locally (for CORS/relative URL convenience):
+     ```bash
+     # Option A (Node):
+     npx serve client
+     # Option B (Python):
+     cd client && python3 -m http.server 8080
+     ```
+3. In the client UI:
+   - Set Server URL (e.g., `http://localhost:3045` or your deployed server)
+   - Choose Input Type: Track URL or ISRC
+   - Paste a Spotify track URL/ID or enter a 12-character ISRC
+   - Click Download or Copy Link
+
+The client simply constructs a link to your server endpoints:
+
+- Track: `<SERVER>/track/:id`
+- ISRC: `<SERVER>/isrc/:isrc`
+
 ## Environment
 
 No API keys required for Spotidown, but your server will use Bun, Puppeteer, and Spotify's public API credentials.
+
+For the ISRC endpoint, set these environment variables if needed:
+
+- `CLIENT_ID` – Spotify API client ID
+- `CLIENT_SECRET` – Spotify API client secret
 
 ## Notes
 

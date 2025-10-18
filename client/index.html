@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotidown Client</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --panel: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --primary: #22c55e;
+        --primary-600: #16a34a;
+        --error: #ef4444;
+        --border: #1f2937;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+      }
+      .container {
+        max-width: 760px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 18px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="url"] {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #0f172a;
+        color: var(--text);
+        outline: none;
+        transition: border-color 120ms ease;
+      }
+      input[type="text"]:focus,
+      input[type="url"]:focus {
+        border-color: #334155;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      @media (min-width: 640px) {
+        .row.cols-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      button {
+        background: var(--primary);
+        color: #052e14;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: filter 120ms ease, transform 50ms ease;
+      }
+      button:hover {
+        filter: brightness(1.05);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .radio-group {
+        display: flex;
+        gap: 14px;
+      }
+      .link-preview {
+        margin-top: 12px;
+        padding: 12px;
+        background: #0b1220;
+        border: 1px dashed #374151;
+        border-radius: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        font-size: 13px;
+        word-break: break-all;
+      }
+      a.cta {
+        color: #d1fae5;
+        text-decoration: none;
+        border-bottom: 1px dotted #34d399;
+      }
+      .error {
+        color: var(--error);
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .footer {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Spotidown Client</h1>
+        <div class="row">
+          <div>
+            <label for="serverUrl">Server URL</label>
+            <input id="serverUrl" type="url" placeholder="http://localhost:3045" />
+            <div class="muted">
+              Your backend server that exposes <code>/track/:id</code> and
+              <code>/isrc/:isrc</code>.
+            </div>
+          </div>
+        </div>
+
+        <div style="height: 12px"></div>
+
+        <div>
+          <label>Input Type</label>
+          <div class="radio-group" role="radiogroup" aria-label="Input Type">
+            <label><input type="radio" name="mode" value="track" checked /> Track URL</label>
+            <label><input type="radio" name="mode" value="isrc" /> ISRC</label>
+          </div>
+        </div>
+
+        <div style="height: 12px"></div>
+
+        <div class="row">
+          <div>
+            <label for="valueInput" id="valueLabel">Spotify Track URL</label>
+            <input
+              id="valueInput"
+              type="text"
+              placeholder="https://open.spotify.com/track/1VdLGQ8r0fA2QzjWbJf2G7"
+            />
+            <div class="error" id="errorMsg" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div style="height: 14px"></div>
+
+        <div class="controls">
+          <button id="downloadBtn" disabled>Download</button>
+          <button id="copyBtn" disabled>Copy Link</button>
+          <a
+            id="openLink"
+            class="cta"
+            href="#"
+            target="_blank"
+            rel="noreferrer noopener"
+            hidden
+            >Open link in new tab →</a
+          >
+        </div>
+
+        <div class="link-preview" id="linkPreview" hidden></div>
+      </div>
+
+      <div class="footer">
+        Tip: Paste a Spotify track URL or enter a 12-character ISRC. Nothing is
+        uploaded; this page just builds a link to your server.
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const serverUrlInput = document.getElementById("serverUrl");
+        const valueInput = document.getElementById("valueInput");
+        const valueLabel = document.getElementById("valueLabel");
+        const errorMsg = document.getElementById("errorMsg");
+        const preview = document.getElementById("linkPreview");
+        const downloadBtn = document.getElementById("downloadBtn");
+        const copyBtn = document.getElementById("copyBtn");
+        const openLink = document.getElementById("openLink");
+        const modeRadios = Array.from(
+          document.querySelectorAll('input[name="mode"]'),
+        );
+
+        function getMode() {
+          const selected = modeRadios.find((r) => r.checked);
+          return selected ? selected.value : "track";
+        }
+
+        function normalizeServerUrl(raw) {
+          if (!raw) return "";
+          let url = raw.trim();
+          if (!/^https?:\/\//i.test(url)) {
+            url = "http://" + url;
+          }
+          // remove trailing slash
+          url = url.replace(/\/+$/, "");
+          return url;
+        }
+
+        function parseTrackId(input) {
+          if (!input) return "";
+          const s = input.trim();
+
+          // spotify:track:ID
+          const uriMatch = s.match(/^spotify:track:([A-Za-z0-9]{22})$/);
+          if (uriMatch) return uriMatch[1];
+
+          // https://open.spotify.com/track/ID or with query
+          const urlMatch = s.match(/open\.spotify\.com\/track\/([A-Za-z0-9]{22})/);
+          if (urlMatch) return urlMatch[1];
+
+          // raw ID
+          const idMatch = s.match(/^[A-Za-z0-9]{22}$/);
+          if (idMatch) return idMatch[0];
+
+          return "";
+        }
+
+        function isValidISRC(input) {
+          if (!input) return false;
+          const s = input.trim().toUpperCase();
+          return /^[A-Z]{2}[A-Z0-9]{3}\d{7}$/.test(s);
+        }
+
+        function computeLink() {
+          const base = normalizeServerUrl(serverUrlInput.value);
+          const mode = getMode();
+          const raw = valueInput.value;
+          errorMsg.textContent = "";
+
+          if (!base) {
+            setDisabled(true, "Enter a valid server URL");
+            return null;
+          }
+
+          if (mode === "track") {
+            const id = parseTrackId(raw);
+            if (!id) {
+              setDisabled(true, "Enter a valid Spotify track URL or ID");
+              return null;
+            }
+            return base + "/track/" + id;
+          } else {
+            const s = raw.trim().toUpperCase();
+            if (!isValidISRC(s)) {
+              setDisabled(
+                true,
+                "Enter a valid 12-character ISRC (e.g., USUM71703861)",
+              );
+              return null;
+            }
+            return base + "/isrc/" + s;
+          }
+        }
+
+        function setDisabled(disabled, msg) {
+          downloadBtn.disabled = disabled;
+          copyBtn.disabled = disabled;
+          if (disabled) {
+            preview.hidden = true;
+            openLink.hidden = true;
+          }
+          errorMsg.textContent = msg || "";
+        }
+
+        function updatePreview() {
+          const link = computeLink();
+          if (link) {
+            preview.textContent = link;
+            preview.hidden = false;
+            openLink.href = link;
+            openLink.hidden = false;
+            setDisabled(false);
+            localStorage.setItem(
+              "spotidown_server_url",
+              normalizeServerUrl(serverUrlInput.value),
+            );
+            localStorage.setItem("spotidown_mode", getMode());
+          }
+        }
+
+        // Event wiring
+        serverUrlInput.addEventListener("input", updatePreview);
+        valueInput.addEventListener("input", updatePreview);
+        modeRadios.forEach((r) => {
+          r.addEventListener("change", () => {
+            const mode = getMode();
+            if (mode === "track") {
+              valueLabel.textContent = "Spotify Track URL";
+              valueInput.placeholder =
+                "https://open.spotify.com/track/1VdLGQ8r0fA2QzjWbJf2G7";
+            } else {
+              valueLabel.textContent = "ISRC Code";
+              valueInput.placeholder = "USUM71703861";
+            }
+            updatePreview();
+          });
+        });
+
+        downloadBtn.addEventListener("click", () => {
+          const link = computeLink();
+          if (link) {
+            window.open(link, "_blank", "noopener,noreferrer");
+          }
+        });
+
+        copyBtn.addEventListener("click", async () => {
+          const link = computeLink();
+          if (link && navigator.clipboard) {
+            await navigator.clipboard.writeText(link);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => (copyBtn.textContent = "Copy Link"), 1200);
+          }
+        });
+
+        // Initialize default values
+        const stored = localStorage.getItem("spotidown_server_url");
+        const storedMode = localStorage.getItem("spotidown_mode");
+        serverUrlInput.value =
+          stored ||
+          (location.origin === "null"
+            ? "http://localhost:3045"
+            : location.origin.replace(/\/+$/, ""));
+        if (storedMode) {
+          const radio = modeRadios.find((r) => r.value === storedMode);
+          if (radio) radio.checked = true;
+        }
+        updatePreview();
+      })();
+    </script>
+  </body>
+  </html>
